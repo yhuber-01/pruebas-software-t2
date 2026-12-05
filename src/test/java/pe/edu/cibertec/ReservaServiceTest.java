@@ -60,4 +60,14 @@ class ReservaServiceTest {
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
         verifyNoInteractions(reservaRepository);
     }
+
+    @Test
+    void test5_fechaInvalida() {
+        LocalDate fechaHoy = LocalDate.now();
+
+        String resultado = reservaService.registrarHabitacion("101", "Carlos", fechaHoy);
+
+        assertEquals("Debe ingresar una fecha valida", resultado);
+        verifyNoInteractions(reservaRepository);
+    }
 }
