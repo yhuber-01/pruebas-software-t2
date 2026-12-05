@@ -40,4 +40,14 @@ class ReservaServiceTest {
         assertEquals("Debe ingresar los datos requeridos", resultado);
         verifyNoInteractions(reservaRepository);
     }
+
+    @Test
+    void test3_habitacionInvalida() {
+        LocalDate fechaFutura = LocalDate.now().plusDays(1);
+
+        String resultado = reservaService.registrarHabitacion("401", "Carlos", fechaFutura);
+
+        assertEquals("Ingrese una habitación valida", resultado);
+        verifyNoInteractions(reservaRepository);
+    }
 }
