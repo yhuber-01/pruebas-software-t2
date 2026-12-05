@@ -19,6 +19,9 @@ public class ReservaService {
         if (!numeroHabitacion.matches("[123][0-9]{2}")) {
             return "Ingrese una habitación valida";
         }
+        if (!nombreCliente.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ]{4,}")) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
         reservaRepository.guardar(numeroHabitacion, nombreCliente, fechaReserva);
         return "El registro ha sido exitoso";
     }
